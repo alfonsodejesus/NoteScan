@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NoteScan — Handwritten → Digital (Light Red)</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Tesseract.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>📝 NoteScan</h1>
+      <p class="tagline">Convert handwriting to editable text — runs in your browser</p>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <section class="card upload-card">
+      <h2>Upload / Take Photo</h2>
+      <p class="muted">Use a clear, well-lit photo for best results. You can use your camera on mobile.</p>
+
+      <label class="file-drop" id="dropzone">
+        <input id="fileInput" type="file" accept="image/*" capture="environment" />
+        <div class="file-drop-inner">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 3v10" stroke="#9b1d1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10l7-7 7 7" stroke="#9b1d1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>Click or drop an image here</div>
+        </div>
+      </label>
+
+      <div class="preview-wrap">
+        <canvas id="previewCanvas" style="display:none"></canvas>
+        <img id="preview" alt="preview image" />
+      </div>
+
+      <div class="controls">
+        <select id="langSelect" title="OCR language">
+          <option value="eng">English (eng)</option>
+        </select>
+
+        <button id="startBtn" class="primary">Convert to Text</button>
+        <div id="progress" class="progress">Idle</div>
+      </div>
+    </section>
+
+    <section class="card result-card">
+      <h2>Recognized Text</h2>
+      <div class="result-actions">
+        <button id="copyBtn">Copy</button>
+        <button id="downloadBtn">Download .txt</button>
+        <button id="clearBtn" class="danger">Clear</button>
+      </div>
+
+      <textarea id="resultText" placeholder="Converted text will appear here..." rows="14"></textarea>
+
+      <details class="muted">
+        <summary>Tips for better accuracy</summary>
+        <ul>
+          <li>Good lighting and high-contrast ink help a lot.</li>
+          <li>Crop out extra background and rotate to be straight.</li>
+          <li>Bigger, darker handwriting is easier to read.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© <span id="year"></span> NoteScan • Works in-browser</div>
+  </footer>
+</body>
+</html>
